@@ -1,13 +1,15 @@
+import { Library } from "@/components/library";
+
 export default function Home() {
   return (
-    <section className="av-hero">
-      <h1 className="flicker">ARCADE VAULT</h1>
-      <p className="sub">
-        INSERT COIN <span className="blink">_</span>
-      </p>
-      <div className="detail-actions" style={{ justifyContent: "center" }}>
-        <button className="btn lg pulse">START GAME</button>
-      </div>
-    </section>
+    <div className="fade-in">
+      <section className="av-hero">
+        <h1 className="flicker">ARCADE VAULT</h1>
+        <div className="sub">
+          INSERTA UNA MONEDA PARA JUGAR <span className="blink">_</span>
+        </div>
+      </section>
+      <Library />
+    </div>
   );
 }
