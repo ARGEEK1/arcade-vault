@@ -10,6 +10,7 @@ const pressStart = Press_Start_2P({
   subsets: ["latin"],
   variable: "--font-press-start",
   display: "swap",
+  adjustFontFallback: false,
 });
 
 const jetbrainsMono = JetBrains_Mono({
