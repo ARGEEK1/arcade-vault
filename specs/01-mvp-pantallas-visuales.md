@@ -1,6 +1,6 @@
 # SPEC 01 — MVP visual de Arcade Vault (5 pantallas)
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** ninguna (el estilo base ya está portado en `app/globals.css` y `app/layout.tsx`)
 > **Fecha:** 2026-12-13
 > **Objetivo:** Portar a Next.js (App Router, TypeScript) las 5 pantallas de `references/templates/` (biblioteca, detalle, reproductor, auth y salón de la fama) como MVP solo visual, con datos mock y sin ningún juego real.
@@ -111,27 +111,27 @@ Antes del paso 1: leer `node_modules/next/dist/docs/` (rutas dinámicas, `genera
 
 ## Criterios de aceptación
 
-- [ ] `npm run lint`, `npx tsc --noEmit` y `npm run build` terminan sin errores.
-- [ ] Existen las 5 rutas: `/`, `/juegos/[id]`, `/juegos/[id]/jugar`, `/auth`, `/salon`, y cada una renderiza sin errores en consola ni avisos de hidratación.
-- [ ] `/` muestra 9 tarjetas; el chip "SHOOTER" deja 2 (INVASORES, ROCAS); el chip "VERSUS" deja 1 (DUELO PIXEL).
-- [ ] Buscar "zzz" en la biblioteca muestra el texto "NO HAY RESULTADOS".
-- [ ] Pulsar una tarjeta o su botón JUGAR navega a `/juegos/[id]` del juego correspondiente.
-- [ ] `/juegos/[id]` muestra título, descripción larga, tags, 3 estadísticas y 10 filas de leaderboard; recargar muestra los mismos nombres y puntuaciones.
-- [ ] `/juegos/inexistente` devuelve la página 404.
-- [ ] "▶ JUGAR AHORA" navega a `/juegos/[id]/jugar`; "VOLVER AL VAULT" navega a `/`.
-- [ ] En el reproductor la puntuación aumenta sola; PAUSA la congela y muestra "EN PAUSA"; REANUDAR la retoma.
-- [ ] FIN abre el modal "FIN DEL JUEGO" con la puntuación final; GUARDAR PUNTUACIÓN muestra "PUNTUACIÓN GUARDADA_" y añade una entrada a `localStorage["av_scores"]` con `game`, `score`, `name` y `at`.
-- [ ] El input de iniciales fuerza mayúsculas y limita a 10 caracteres.
-- [ ] "JUGAR DE NUEVO" reinicia puntuación, vidas, nivel y cierra el modal.
-- [ ] En `/auth`, la pestaña "CREAR CUENTA" muestra el campo de correo y "INICIAR SESIÓN" lo oculta.
-- [ ] Enviar el formulario con usuario "kai" guarda `av_user = {"name":"KAI"}`, redirige a `/` y la Nav muestra "KAI ▾".
-- [ ] "JUGAR COMO INVITADO" redirige a `/` y la Nav muestra "Iniciar Sesión".
-- [ ] Clicar el nombre en la Nav cierra la sesión y borra `av_user`.
-- [ ] La sesión sobrevive a una recarga de página.
-- [ ] `/salon` muestra podio (2º, 1º, 3º), 12 filas en la tabla y 9 pestañas, una por juego; la fila "TU MEJOR MARCA" aparece solo con sesión.
-- [ ] En ancho < 768 px aparece el botón ≡ y el panel lateral lista Biblioteca, Salón de la Fama y Iniciar Sesión/Cuenta.
-- [ ] El enlace activo de la Nav es "Biblioteca" en `/`, `/juegos/*` y `/juegos/*/jugar`, y "Salón de la Fama" en `/salon`.
-- [ ] Ningún archivo nuevo usa `window.GAMES`, hash de navegación ni Babel/UMD.
+- [x] `npm run lint`, `npx tsc --noEmit` y `npm run build` terminan sin errores.
+- [x] Existen las 5 rutas: `/`, `/juegos/[id]`, `/juegos/[id]/jugar`, `/auth`, `/salon`, y cada una renderiza sin errores en consola ni avisos de hidratación.
+- [x] `/` muestra 9 tarjetas; el chip "SHOOTER" deja 2 (INVASORES, ROCAS); el chip "VERSUS" deja 1 (DUELO PIXEL).
+- [x] Buscar "zzz" en la biblioteca muestra el texto "NO HAY RESULTADOS".
+- [x] Pulsar una tarjeta o su botón JUGAR navega a `/juegos/[id]` del juego correspondiente.
+- [x] `/juegos/[id]` muestra título, descripción larga, tags, 3 estadísticas y 10 filas de leaderboard; recargar muestra los mismos nombres y puntuaciones.
+- [x] `/juegos/inexistente` devuelve la página 404.
+- [x] "▶ JUGAR AHORA" navega a `/juegos/[id]/jugar`; "VOLVER AL VAULT" navega a `/`.
+- [x] En el reproductor la puntuación aumenta sola; PAUSA la congela y muestra "EN PAUSA"; REANUDAR la retoma.
+- [x] FIN abre el modal "FIN DEL JUEGO" con la puntuación final; GUARDAR PUNTUACIÓN muestra "PUNTUACIÓN GUARDADA_" y añade una entrada a `localStorage["av_scores"]` con `game`, `score`, `name` y `at`.
+- [x] El input de iniciales fuerza mayúsculas y limita a 10 caracteres.
+- [x] "JUGAR DE NUEVO" reinicia puntuación, vidas, nivel y cierra el modal.
+- [x] En `/auth`, la pestaña "CREAR CUENTA" muestra el campo de correo y "INICIAR SESIÓN" lo oculta.
+- [x] Enviar el formulario con usuario "kai" guarda `av_user = {"name":"KAI"}`, redirige a `/` y la Nav muestra "KAI ▾".
+- [x] "JUGAR COMO INVITADO" redirige a `/` y la Nav muestra "Iniciar Sesión".
+- [x] Clicar el nombre en la Nav cierra la sesión y borra `av_user`.
+- [x] La sesión sobrevive a una recarga de página.
+- [x] `/salon` muestra podio (2º, 1º, 3º), 12 filas en la tabla y 9 pestañas, una por juego; la fila "TU MEJOR MARCA" aparece solo con sesión.
+- [x] En ancho < 768 px aparece el botón ≡ y el panel lateral lista Biblioteca, Salón de la Fama y Iniciar Sesión/Cuenta.
+- [x] El enlace activo de la Nav es "Biblioteca" en `/`, `/juegos/*` y `/juegos/*/jugar`, y "Salón de la Fama" en `/salon`.
+- [x] Ningún archivo nuevo usa `window.GAMES`, hash de navegación ni Babel/UMD.
 
 ---
 
