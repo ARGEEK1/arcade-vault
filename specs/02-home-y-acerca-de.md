@@ -1,6 +1,6 @@
 # SPEC 02 — Home, Acerca de y biblioteca en `/juegos`
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 01
 > **Fecha:** 2026-12-16
 > **Objetivo:** Añadir la landing en `/` y la pantalla "Acerca de" en `/acerca-de` portadas de `references/templates/home-about/`, y mover la biblioteca de juegos actual de `/` a `/juegos`.
@@ -81,20 +81,20 @@ Antes del paso 1: leer `node_modules/next/dist/docs/` (rutas, `Link`, `cacheComp
 - [ ] `/juegos` muestra el hero, buscador, 5 chips y las 8 tarjetas; el chip "SHOOTER" deja 2 y buscar "zzz" muestra "NO HAY RESULTADOS".
 - [ ] `/` muestra el hero con las 3 líneas del título, los botones "EXPLORAR JUEGOS" y "CREAR CUENTA", y las secciones `// 01` a `// 04` más la CTA final.
 - [ ] "EXPLORAR JUEGOS", "VER TODOS LOS JUEGOS →" e "INSERTAR MONEDA →" navegan a `/juegos`; "CREAR CUENTA" y "EMPEZAR GRATIS →" navegan a `/auth`; "VER SALÓN →" navega a `/salon`.
-- [ ] La sección "Juegos disponibles ahora" muestra 6 mini-tarjetas y cada una navega a `/juegos/[id]` de su juego.
-- [ ] La franja de estadísticas muestra "8" juegos (igual a `GAMES.length`), no "12+".
-- [ ] "Últimas puntuaciones" muestra 7 filas con título y puntuación tomados de `GAMES`; "Top jugadores" muestra 5 filas con la primera, segunda y tercera destacadas.
-- [ ] Las secciones con clase `reveal` pasan a visibles al hacer scroll.
-- [ ] `/acerca-de` muestra misión, 3 destacados, divisor y formulario con los campos NOMBRE, CORREO ELECTRÓNICO y MENSAJE.
-- [ ] Enviar el formulario con algún campo vacío aplica la animación `shake` y no muestra la terminal.
-- [ ] Enviar con los 3 campos rellenos (nombre "kai") muestra la terminal con "GRACIAS, KAI." y "ENVIAR OTRO MENSAJE" devuelve el formulario vacío.
-- [ ] El formulario de contacto no escribe nada en `localStorage` ni hace peticiones de red.
-- [ ] La Nav muestra Inicio, Biblioteca, Salón de la Fama y Acerca de; el enlace activo es Inicio en `/`, Biblioteca en `/juegos` y `/juegos/*`, Salón en `/salon` y Acerca de en `/acerca-de`.
-- [ ] El logo navega a `/`.
-- [ ] Iniciar sesión en `/auth` y "VOLVER AL VAULT" del reproductor redirigen a `/juegos`.
-- [ ] En ancho < 840 px el panel lateral lista Inicio, Biblioteca, Salón de la Fama, Acerca de e Iniciar Sesión/Cuenta.
-- [ ] No quedan enlaces internos a la biblioteca apuntando a `/` salvo el logo y "Inicio".
-- [ ] Ningún archivo nuevo usa `window.GAMES`, hash de navegación ni Babel/UMD.
+- [x] La sección "Juegos disponibles ahora" muestra 6 mini-tarjetas y cada una navega a `/juegos/[id]` de su juego.
+- [x] La franja de estadísticas muestra "8" juegos (igual a `GAMES.length`), no "12+".
+- [x] "Últimas puntuaciones" muestra 7 filas con título y puntuación tomados de `GAMES`; "Top jugadores" muestra 5 filas con la primera, segunda y tercera destacadas.
+- [x] Las secciones con clase `reveal` pasan a visibles al hacer scroll.
+- [x] `/acerca-de` muestra misión, 3 destacados, divisor y formulario con los campos NOMBRE, CORREO ELECTRÓNICO y MENSAJE.
+- [x] Enviar el formulario con algún campo vacío aplica la animación `shake` y no muestra la terminal.
+- [x] Enviar con los 3 campos rellenos (nombre "kai") muestra la terminal con "GRACIAS, KAI." y "ENVIAR OTRO MENSAJE" devuelve el formulario vacío.
+- [x] El formulario de contacto no escribe nada en `localStorage` ni hace peticiones de red.
+- [x] La Nav muestra Inicio, Biblioteca, Salón de la Fama y Acerca de; el enlace activo es Inicio en `/`, Biblioteca en `/juegos` y `/juegos/*`, Salón en `/salon` y Acerca de en `/acerca-de`.
+- [x] El logo navega a `/`.
+- [x] Iniciar sesión en `/auth` y "VOLVER AL VAULT" del reproductor redirigen a `/juegos`.
+- [x] En ancho < 840 px el panel lateral lista Inicio, Biblioteca, Salón de la Fama, Acerca de e Iniciar Sesión/Cuenta.
+- [x] No quedan enlaces internos a la biblioteca apuntando a `/` salvo el logo y "Inicio".
+- [x] Ningún archivo nuevo usa `window.GAMES`, hash de navegación ni Babel/UMD.
 
 ---
 
