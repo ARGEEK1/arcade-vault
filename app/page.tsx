@@ -1,6 +1,10 @@
-import { redirect } from "next/navigation";
+import type { Metadata } from "next";
+import { Home } from "@/components/home";
 
-// Temporal (SPEC 02, paso 1): se sustituye por <Home /> en el paso 6.
-export default function Home() {
-  redirect("/juegos");
+export const metadata: Metadata = {
+  title: "Arcade Vault · El arcade clásico está de vuelta",
+};
+
+export default function HomePage() {
+  return <Home />;
 }
