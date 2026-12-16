@@ -1,15 +1,6 @@
-import { Library } from "@/components/library";
+import { redirect } from "next/navigation";
 
+// Temporal (SPEC 02, paso 1): se sustituye por <Home /> en el paso 6.
 export default function Home() {
-  return (
-    <div className="fade-in">
-      <section className="av-hero">
-        <h1 className="flicker">ARCADE VAULT</h1>
-        <div className="sub">
-          INSERTA UNA MONEDA PARA JUGAR <span className="blink">_</span>
-        </div>
-      </section>
-      <Library />
-    </div>
-  );
+  redirect("/juegos");
 }
