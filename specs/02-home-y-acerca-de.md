@@ -1,6 +1,6 @@
 # SPEC 02 — Home, Acerca de y biblioteca en `/juegos`
 
-> **Estado:** Borrador
+> **Estado:** Aprobado
 > **Depende de:** SPEC 01
 > **Fecha:** 2026-12-16
 > **Objetivo:** Añadir la landing en `/` y la pantalla "Acerca de" en `/acerca-de` portadas de `references/templates/home-about/`, y mover la biblioteca de juegos actual de `/` a `/juegos`.
