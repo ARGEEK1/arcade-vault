@@ -1,6 +1,6 @@
 # SPEC 03 — Envío real del formulario de contacto con Resend
 
-> **Estado:** Borrador
+> **Estado:** Aprobado
 > **Depende de:** SPEC 02
 > **Fecha:** 2026-12-26
 > **Objetivo:** Hacer que el formulario de contacto de `/acerca-de` envíe el mensaje por correo al equipo mediante una Server Action y Resend.
