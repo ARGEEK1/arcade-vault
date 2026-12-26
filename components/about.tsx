@@ -1,7 +1,9 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useTransition, type FormEvent } from "react";
+import { sendContact } from "@/app/acerca-de/actions";
 import { useReveal } from "@/components/use-reveal";
+import { CONTACT_ERROR, CONTACT_LIMITS } from "@/lib/contact";
 
 const HIGHLIGHTS = [
   { i: "HEART", t: "HECHO CON ❤️ PARA JUGADORES", c: "magenta" },
@@ -9,7 +11,7 @@ const HIGHLIGHTS = [
   { i: "PLANT", t: "PROYECTO EN CONSTANTE CRECIMIENTO", c: "green" },
 ];
 
-const EMPTY_FORM = { name: "", email: "", msg: "" };
+const EMPTY_FORM = { name: "", email: "", msg: "", website: "" };
 
 export function About() {
   useReveal();
@@ -17,15 +19,28 @@ export function About() {
   const [form, setForm] = useState(EMPTY_FORM);
   const [sent, setSent] = useState<string | null>(null);
   const [shake, setShake] = useState(false);
+  const [isPending, startTransition] = useTransition();
+  const [error, setError] = useState<string | null>(null);
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isPending) return;
     if (!form.name.trim() || !form.email.trim() || !form.msg.trim()) {
       setShake(true);
       setTimeout(() => setShake(false), 400);
       return;
     }
-    setSent(form.name.trim());
+    setError(null);
+    startTransition(async () => {
+      try {
+        const result = await sendContact(form);
+        if (result.ok) setSent(form.name.trim());
+        else setError(result.error);
+      } catch {
+        // La petición no llegó a devolver resultado (p. ej. sin red).
+        setError(CONTACT_ERROR);
+      }
+    });
   };
 
   return (
@@ -99,6 +114,7 @@ export function About() {
                   <label htmlFor="contact-name">NOMBRE</label>
                   <input
                     id="contact-name"
+                    maxLength={CONTACT_LIMITS.name}
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     placeholder="px_kai"
@@ -109,6 +125,7 @@ export function About() {
                   <input
                     id="contact-email"
                     type="email"
+                    maxLength={CONTACT_LIMITS.email}
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                     placeholder="jugador@vault.gg"
@@ -119,18 +136,39 @@ export function About() {
                   <textarea
                     id="contact-msg"
                     rows={5}
+                    maxLength={CONTACT_LIMITS.msg}
                     value={form.msg}
                     onChange={(e) => setForm({ ...form, msg: e.target.value })}
                     placeholder="Cuéntanos qué tienes en mente…"
                   ></textarea>
                 </div>
+                {/* Honeypot: invisible para personas; los bots suelen rellenarlo. */}
+                <div className="hp-field" aria-hidden="true">
+                  <label htmlFor="contact-website">SITIO WEB</label>
+                  <input
+                    id="contact-website"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={form.website}
+                    onChange={(e) =>
+                      setForm({ ...form, website: e.target.value })
+                    }
+                  />
+                </div>
                 <button
                   className="btn xl press"
                   type="submit"
                   style={{ width: "100%" }}
+                  disabled={isPending}
                 >
-                  ▶  ENVIAR MENSAJE
+                  {isPending ? "ENVIANDO…" : "▶  ENVIAR MENSAJE"}
                 </button>
+                {error && (
+                  <p className="form-error pixel" role="alert">
+                    {error}
+                  </p>
+                )}
               </>
             ) : (
               <div className="terminal-success">
