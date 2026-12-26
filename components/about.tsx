@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useTransition, type FormEvent } from "react";
+import { sendContact } from "@/app/acerca-de/actions";
 import { useReveal } from "@/components/use-reveal";
 
 const HIGHLIGHTS = [
@@ -9,7 +10,7 @@ const HIGHLIGHTS = [
   { i: "PLANT", t: "PROYECTO EN CONSTANTE CRECIMIENTO", c: "green" },
 ];
 
-const EMPTY_FORM = { name: "", email: "", msg: "" };
+const EMPTY_FORM = { name: "", email: "", msg: "", website: "" };
 
 export function About() {
   useReveal();
@@ -17,15 +18,20 @@ export function About() {
   const [form, setForm] = useState(EMPTY_FORM);
   const [sent, setSent] = useState<string | null>(null);
   const [shake, setShake] = useState(false);
+  const [isPending, startTransition] = useTransition();
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isPending) return;
     if (!form.name.trim() || !form.email.trim() || !form.msg.trim()) {
       setShake(true);
       setTimeout(() => setShake(false), 400);
       return;
     }
-    setSent(form.name.trim());
+    startTransition(async () => {
+      const result = await sendContact(form);
+      if (result.ok) setSent(form.name.trim());
+    });
   };
 
   return (
@@ -128,8 +134,9 @@ export function About() {
                   className="btn xl press"
                   type="submit"
                   style={{ width: "100%" }}
+                  disabled={isPending}
                 >
-                  ▶  ENVIAR MENSAJE
+                  {isPending ? "ENVIANDO…" : "▶  ENVIAR MENSAJE"}
                 </button>
               </>
             ) : (

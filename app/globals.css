@@ -1169,6 +1169,7 @@ a { color: inherit; text-decoration: none; }
 .contact-form textarea::placeholder, .contact-form input::placeholder { color: var(--ink-faint); }
 
 .btn.press:active { transform: translateY(3px) scale(0.99); box-shadow: 0 0 6px rgba(0,245,255,0.2) inset; }
+.contact-form .btn:disabled { cursor: progress; color: var(--ink-dim); box-shadow: none; transform: none; }
 
 .terminal-success { background: #000; border: 1px solid var(--green); box-shadow: 0 0 22px rgba(0,255,136,0.25); font-family: var(--mono); overflow: hidden; }
 .term-bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #0a0a0f; border-bottom: 1px solid var(--line); }
