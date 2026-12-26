@@ -1,6 +1,6 @@
 # SPEC 03 — Envío real del formulario de contacto con Resend
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 02
 > **Fecha:** 2026-12-26
 > **Objetivo:** Hacer que el formulario de contacto de `/acerca-de` envíe el mensaje por correo al equipo mediante una Server Action y Resend.
@@ -97,20 +97,20 @@ Antes del paso 1: leer en `node_modules/next/dist/docs/` la documentación de Se
 
 ## Criterios de aceptación
 
-- [ ] `npm run lint`, `npx tsc --noEmit` y `npm run build` terminan sin errores, con y sin `RESEND_API_KEY`.
-- [ ] Con las variables configuradas, enviar el formulario hace llegar un correo a `CONTACT_TO_EMAIL` con nombre, correo y mensaje en texto plano.
-- [ ] Al responder ese correo, el destinatario propuesto es el correo del visitante.
-- [ ] Mientras se envía, el botón muestra "ENVIANDO…" y está deshabilitado; dos clics seguidos generan un solo correo.
-- [ ] La terminal "GRACIAS, <NOMBRE>." aparece solo después de un envío correcto.
-- [ ] "ENVIAR OTRO MENSAJE" devuelve el formulario vacío.
-- [ ] Sin `RESEND_API_KEY`, aparece el mensaje de error, los campos conservan lo escrito y el log del servidor indica qué variable falta.
-- [ ] Si Resend rechaza el envío (clave inválida), aparece el mensaje de error y no la terminal.
-- [ ] Enviar con algún campo vacío sigue aplicando `shake` y no llama a la Server Action.
-- [ ] Los campos no admiten más de 50, 254 y 2000 caracteres, y el servidor rechaza valores más largos.
-- [ ] Con el campo `website` relleno, se muestra la terminal y no se envía ningún correo.
-- [ ] El campo `website` no es visible ni alcanzable con el tabulador.
-- [ ] La clave de Resend no aparece en el bundle del cliente ni en ningún archivo versionado.
-- [ ] `/acerca-de` no muestra errores en consola ni avisos de hidratación.
+- [x] `npm run lint`, `npx tsc --noEmit` y `npm run build` terminan sin errores, con y sin `RESEND_API_KEY`.
+- [x] Con las variables configuradas, enviar el formulario hace llegar un correo a `CONTACT_TO_EMAIL` con nombre, correo y mensaje en texto plano.
+- [x] Al responder ese correo, el destinatario propuesto es el correo del visitante.
+- [x] Mientras se envía, el botón muestra "ENVIANDO…" y está deshabilitado; dos clics seguidos generan un solo correo.
+- [x] La terminal "GRACIAS, <NOMBRE>." aparece solo después de un envío correcto.
+- [x] "ENVIAR OTRO MENSAJE" devuelve el formulario vacío.
+- [x] Sin `RESEND_API_KEY`, aparece el mensaje de error, los campos conservan lo escrito y el log del servidor indica qué variable falta.
+- [x] Si Resend rechaza el envío (clave inválida), aparece el mensaje de error y no la terminal.
+- [x] Enviar con algún campo vacío sigue aplicando `shake` y no llama a la Server Action.
+- [x] Los campos no admiten más de 50, 254 y 2000 caracteres, y el servidor rechaza valores más largos.
+- [x] Con el campo `website` relleno, se muestra la terminal y no se envía ningún correo.
+- [x] El campo `website` no es visible ni alcanzable con el tabulador.
+- [x] La clave de Resend no aparece en el bundle del cliente ni en ningún archivo versionado.
+- [x] `/acerca-de` no muestra errores en consola ni avisos de hidratación.
 
 ---
 
